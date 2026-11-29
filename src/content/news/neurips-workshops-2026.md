@@ -11,5 +11,3 @@ draft: false
 ---
 
 Two papers have been **accepted** to [NeurIPS 2026](https://neurips.cc/) Workshops. Congrats to **Lisa** and all co-authors!
-
-The source announcement does not yet provide the paper titles or links; they will be connected here when public metadata becomes available.
