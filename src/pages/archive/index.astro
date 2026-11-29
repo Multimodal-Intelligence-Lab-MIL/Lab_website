@@ -1,0 +1,36 @@
+---
+import '../../styles/archive.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import archivedNews from '../../data/archived-news.json';
+
+type ArchivedItem = { date: string; year: number; html: string };
+
+const items = archivedNews as ArchivedItem[];
+const years = [...new Set(items.map((item) => item.year))].sort((a, b) => b - a);
+const groups = years.map((year) => ({ year, items: items.filter((item) => item.year === year) }));
+---
+
+<BaseLayout title="Archived News" description="Archived news from the Multimodal Intelligence Lab, 2022 onwards." currentPath="/archive/">
+  <PageHero eyebrow="Lab history" title="Archived News" intro="Earlier updates from the lab: papers, awards, studentships and opportunities, as first announced." stat={String(items.length)} statLabel="archived updates" />
+  <section class="section collection-section archive-section">
+    <div class="shell">
+      <nav class="category-jump" aria-label="Archive years">
+        {groups.map((group) => <a href={`#year-${group.year}`} data-glass="control">{group.year}<span>{group.items.length}</span></a>)}
+      </nav>
+      {groups.map((group) => (
+        <section class="archive-year" id={`year-${group.year}`} aria-labelledby={`year-${group.year}-heading`}>
+          <h2 id={`year-${group.year}-heading`}>{group.year}</h2>
+          <ol class="archive-list">
+            {group.items.map((item) => (
+              <li class="archive-item">
+                <span class="archive-date">{item.date}</span>
+                <p set:html={item.html} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
