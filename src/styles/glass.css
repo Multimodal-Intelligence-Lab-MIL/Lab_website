@@ -124,12 +124,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid #4784d6; outline-offs
 .brand strong { font-weight: 650; letter-spacing: .1em; }
 .brand small { color: #5e7085; }
 nav[data-menu] { gap: .25rem; }
-nav[data-menu] a { padding: .65rem .95rem; border: 1px solid transparent; border-radius: 999px; color: #46586c; font-weight: 500; transition: background .25s ease, color .25s ease, box-shadow .25s ease, border-color .25s ease; }
+nav[data-menu] a { padding: .65rem .95rem; border: 1px solid transparent; border-radius: 999px; color: #46586c; font-weight: 500; white-space: nowrap; transition: background .25s ease, color .25s ease, box-shadow .25s ease, border-color .25s ease; }
 nav[data-menu] a:hover { color: var(--ink); background: rgba(255,255,255,.32); }
 nav[data-menu] a[aria-current='page'] { color: #1f4a76; background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.46)); border-color: rgba(18,52,86,.07); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(26,66,104,.06), 0 3px 10px -2px rgba(18,52,86,.14); }
 nav[data-menu] a[aria-current='page']::after { display: none; }
 nav[data-menu] .nav-contact { margin-left: .7rem; padding: .62rem 1rem; color: #285683; background: rgba(255,255,255,.24); border-color: rgba(18,52,86,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.85); }
 nav[data-menu] .nav-contact:hover { background: rgba(255,255,255,.48); }
+/* Keep the full desktop bar on one line just above the mobile-menu breakpoint. */
+.brand { flex-shrink: 0; }
+@media (min-width: 901px) and (max-width: 1000px) {
+  nav[data-menu] a { padding-inline: .7rem; }
+  nav[data-menu] .nav-contact { margin-left: .4rem; }
+}
 .menu-button { border-radius: 50%; cursor: pointer; }
 .menu-button:hover { background: rgba(255,255,255,.4); }
 

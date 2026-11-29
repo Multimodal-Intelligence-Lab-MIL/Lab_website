@@ -12,14 +12,17 @@ import { getResearchAreas, researchAreaPath } from '../lib/research';
 import { accentColor } from '../lib/accents';
 
 const researchAreas = await getResearchAreas();
-// Rows of three: independent funders first, then the three UKRI councils together.
+// Rows of three: independent funders first, then UKRI with its councils,
+// then programmes funded through UKRI (Responsible AI UK).
 const funders = [
   { logo: 'alan-turing-institute.png', name: 'The Alan Turing Institute' },
   { logo: 'university-of-exeter.png', name: 'University of Exeter' },
   { logo: 'dso-national-laboratories.png', name: 'DSO National Laboratories' },
+  { logo: 'ukri.png', name: 'UK Research and Innovation', scale: 1.5 },
   { logo: 'ukri-research-england.png', name: 'UKRI Research England', scale: 1.5 },
   { logo: 'ukri-epsrc.png', name: 'UKRI Engineering and Physical Sciences Research Council', scale: 1.5 },
-  { logo: 'ukri-innovate-uk.png', name: 'UKRI Innovate UK', scale: 1.5 }
+  { logo: 'ukri-innovate-uk.png', name: 'UKRI Innovate UK', scale: 1.5 },
+  { logo: 'responsible-ai-uk.png', name: 'Responsible AI UK' }
 ];
 const collaborators = [
   { logo: 'newcastle-university.png', name: 'Newcastle University' },
