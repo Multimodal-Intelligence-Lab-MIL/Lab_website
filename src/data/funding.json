@@ -1,0 +1,18 @@
+{
+  "grants": [
+    { "funder": "UKRI RAi", "title": "ThermoTrust-AM: A verified thermal-imaging benchmark for trustworthy AI prediction of warping in Extrusion Additive Manufacturing", "amount": "£50k", "period": "2026–2027" },
+    { "funder": "Innovate UK KTP with Intelligent AI Ltd", "title": "AI-enabled Document Understanding for the Insurance Industry", "amount": "~£300k", "period": "2027–2029" },
+    { "funder": "EPSRC IAA", "title": "Robust and Efficient Lip Synchronisation API development for Personalised Video Outreach", "amount": "£24k", "period": "2026" },
+    { "funder": "Exeter Business 2030 Research and Impact Seedcorn Funding", "title": "Multimodal AI for Financial Market Interpretation: Fed Videos, Earnings Calls, and Stock Reactions", "amount": "£5k", "period": "2026" },
+    { "funder": "Research England Open Innovation Platform", "title": "Efficient Audio-Visual Lip Synchronisation for Scalable Personalised Video Generation", "amount": "£20k", "period": "2025" },
+    { "funder": "Turing–DSO Research Grant", "title": "Holistic Hateful Video Detection and Localisation via Multi-Modal Graph Learning", "amount": "~£300k", "period": "2024–2025" }
+  ],
+  "phdProjects": [
+    { "funder": "University of Exeter–Université Paris-Saclay Joint PhD Studentship", "title": "Machine Learning for Remote Sensing-Enhanced Vegetation Modelling", "period": "2026–2030" },
+    { "funder": "University of Exeter–Université Paris-Saclay Joint PhD Studentship", "title": "Generative Multimodal Fusion and Uncertainty Quantification for Reliable Environmental Change Monitoring", "period": "2025–2029" },
+    { "funder": "UKRI Environmental CDT Doctoral Prize with Plymouth Marine Laboratory", "title": "Predicting the Impacts of River Plumes in Coastal Waters from Satellite Imagery Using Machine Learning", "period": "2024–2028" },
+    { "funder": "UKRI Environmental CDT Doctoral Prize with Alliance", "title": "Geospatial Data for Property Information", "period": "2024–2028" },
+    { "funder": "EPSRC DTP Doctoral Prize", "title": "Retrospective Brain fMRI Motion Correction with Generative AI", "period": "2024–2028" },
+    { "funder": "UKRI Environmental CDT Doctoral Prize with the National Trust", "title": "Machine Learning for Mapping Historic Natural Habitat Change", "period": "2023–2027" }
+  ]
+}

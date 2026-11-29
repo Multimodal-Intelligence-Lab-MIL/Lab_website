@@ -5,10 +5,17 @@ import PageHero from '../../components/PageHero.astro';
 import { getResearchAreas } from '../../lib/research';
 import { sitePath } from '../../lib/paths';
 import { accentColor } from '../../lib/accents';
+import funding from '../../data/funding.json';
 
 const areas = await getResearchAreas();
 const paperCount = areas.reduce((total, { papers }) => total + papers.length, 0);
 const count = (n: number) => `${n} publication${n === 1 ? '' : 's'}`;
+
+type FundingItem = { funder: string; title: string; amount?: string; period: string };
+const fundingGroups: { id: string; title: string; items: FundingItem[] }[] = [
+  { id: 'research-grants', title: 'Selected Research Grants', items: funding.grants },
+  { id: 'phd-projects', title: 'Funded PhD Projects', items: funding.phdProjects }
+];
 ---
 
 <BaseLayout title="Research" description="Research areas of the Multimodal Intelligence Lab." currentPath="/research/">
@@ -45,6 +52,30 @@ const count = (n: number) => `${n} publication${n === 1 ? '' : 's'}`;
             </ol>
           </div>
         </article>
+      ))}
+    </div>
+  </section>
+  <section class="section funding-section" id="funding" aria-labelledby="funding-heading">
+    <div class="shell">
+      <div class="funding-intro">
+        <p class="eyebrow"><span></span>Support</p>
+        <h2 id="funding-heading">Grants and funded projects</h2>
+      </div>
+      {fundingGroups.map((group) => (
+        <section class="funding-group" id={group.id} aria-labelledby={`${group.id}-heading`}>
+          <h3 id={`${group.id}-heading`}>{group.title}<span>{group.items.length}</span></h3>
+          <ol class="funding-list">
+            {group.items.map((item) => (
+              <li class="funding-item">
+                <span class="funding-period">{item.period}</span>
+                <div>
+                  <p class="funding-title">{item.title}</p>
+                  <p class="funding-meta">{item.funder}{item.amount && <><span aria-hidden="true"> · </span><strong>{item.amount}</strong></>}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
       ))}
     </div>
   </section>
